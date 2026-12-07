@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffeaf2">
+  <title>Mithunkumar | Spidey Birthday Scrapbook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="paper-dots" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <header class="top-hud">
+    <nav class="hud-steps" aria-label="Birthday story scenes">
+      <button type="button" class="step-chip active" data-target="scene-gift">1. Gift</button>
+      <button type="button" class="step-chip" data-target="scene-choose">2. Spidey</button>
+      <button type="button" class="step-chip" data-target="scene-reveal">3. Cake</button>
+      <button type="button" class="step-chip" data-target="scene-card">4. Card</button>
+      <button type="button" class="step-chip" data-target="scene-scrapbook">5. Scrapbook</button>
+      <button type="button" class="step-chip" data-target="scene-final">6. Finale</button>
+    </nav>
+    <button type="button" class="hud-sound" id="soundToggle" aria-pressed="true">🔊 Sound: On</button>
+  </header>
+
+  <main class="stage">
+    <!-- SCENE 1: ACCEPT THE GIFT -->
+    <section id="scene-gift" class="scene is-active">
+      <div class="paper-card">
+        <span class="sticker-tag">🕸️ Special Delivery For Mithunkumar</span>
+        <h1 class="scene-title"><span class="accent">{{ birthday.scene_gift.heading }}</span></h1>
+        <p class="hand-sub">{{ birthday.scene_gift.subtitle }}</p>
+
+        <div class="gift-stage">
+          <!-- Cute Original Chibi Spidey sitting beside gift -->
+          <svg class="spidey-svg spidey-bounce" viewBox="0 0 180 180" role="img" aria-label="Cute animated Spider-Man beside a birthday gift">
+            <ellipse cx="90" cy="162" rx="46" ry="10" fill="rgba(230,36,41,0.14)"/>
+            <!-- Cute body -->
+            <rect x="64" y="102" width="52" height="50" rx="22" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <path d="M74 114 H106 V142 H74 Z" fill="#2296f3"/>
+            <circle cx="90" cy="126" r="6" fill="#2b2238"/>
+            <!-- Little feet -->
+            <ellipse cx="70" cy="152" rx="14" ry="9" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <ellipse cx="110" cy="152" rx="14" ry="9" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <!-- Waving arms -->
+            <path d="M64 116 Q42 104 46 88" stroke="#e62429" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <circle cx="46" cy="86" r="9" fill="#e62429" stroke="#2b2238" stroke-width="2.5"/>
+            <path d="M116 116 Q136 122 142 132" stroke="#e62429" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <!-- Cute big chibi head -->
+            <circle cx="90" cy="66" r="44" fill="#e62429" stroke="#2b2238" stroke-width="3.2"/>
+            <path d="M90 22 V110 M46 66 H134 M58 36 L122 96 M122 36 L58 96" stroke="rgba(43,34,56,0.35)" stroke-width="2"/>
+            <!-- Cute expressive eyes -->
+            <path d="M58 60 Q72 44 84 64 Q68 76 58 60 Z" fill="#fff" stroke="#2b2238" stroke-width="3"/>
+            <path d="M122 60 Q108 44 96 64 Q112 76 122 60 Z" fill="#fff" stroke="#2b2238" stroke-width="3"/>
+            <!-- Blush cheeks -->
+            <ellipse cx="62" cy="80" rx="7" ry="4" fill="#ff9bb8" opacity="0.75"/>
+            <ellipse cx="118" cy="80" rx="7" ry="4" fill="#ff9bb8" opacity="0.75"/>
+            <!-- Floating heart -->
+            <path d="M148 40 C148 34 156 32 158 38 C160 32 168 34 168 40 C168 47 158 53 158 53 C158 53 148 47 148 40 Z" fill="#ff5c77"/>
+          </svg>
+
+          <!-- Cute wrapped gift box -->
+          <div class="gift-box-wrap" id="giftBoxWrap">
+            <svg class="gift-svg" viewBox="0 0 150 150" role="img" aria-label="Wrapped birthday gift">
+              <rect x="24" y="64" width="102" height="72" rx="14" fill="#ff7aa8" stroke="#2b2238" stroke-width="3"/>
+              <rect x="66" y="64" width="18" height="72" fill="#5ec8ff" stroke="#2b2238" stroke-width="2.5"/>
+              <g class="gift-lid">
+                <rect x="18" y="44" width="114" height="24" rx="10" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+                <rect x="66" y="44" width="18" height="24" fill="#5ec8ff" stroke="#2b2238" stroke-width="2.5"/>
+                <path d="M75 44 C54 20 42 36 68 44" fill="#ffd166" stroke="#2b2238" stroke-width="2.5"/>
+                <path d="M75 44 C96 20 108 36 82 44" fill="#ffd166" stroke="#2b2238" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="speech-bubble" id="giftBubble">Spidey wrapped this with extra web &amp; love! 🕷️💝</div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-cute" id="yesGiftBtn">YES ❤️</button>
+          <button type="button" class="btn-cute blue no-btn-playful" id="noGiftBtn">NO 😈</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: FUNNY NO BUTTON -->
+    <section id="scene-no" class="scene">
+      <div class="paper-card blue-trim">
+        <span class="sticker-tag">🥺 Dramatic Spider Moment</span>
+        <h2 class="scene-title"><span class="accent">{{ birthday.scene_no.heading }}</span></h2>
+        <p class="hand-sub">{{ birthday.scene_no.subtitle }}</p>
+
+        <div class="gift-stage">
+          <svg class="spidey-svg spidey-sad" viewBox="0 0 180 180" role="img" aria-label="Disappointed cute Spider-Man">
+            <ellipse cx="90" cy="162" rx="44" ry="9" fill="rgba(34,150,243,0.16)"/>
+            <rect x="66" y="106" width="48" height="46" rx="20" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <path d="M76 116 H104 V142 H76 Z" fill="#2296f3"/>
+            <circle cx="90" cy="68" r="44" fill="#e62429" stroke="#2b2238" stroke-width="3.2"/>
+            <!-- Sad puppy eyes -->
+            <path d="M58 68 Q72 58 84 70 Q68 82 58 68 Z" fill="#fff" stroke="#2b2238" stroke-width="3"/>
+            <path d="M122 68 Q108 58 96 70 Q112 82 122 68 Z" fill="#fff" stroke="#2b2238" stroke-width="3"/>
+            <!-- Comic tear & sweatdrop -->
+            <path d="M58 84 C52 94 56 102 62 98 C66 95 64 88 58 84 Z" fill="#5ec8ff" stroke="#2b2238" stroke-width="2"/>
+            <path d="M134 40 C130 50 135 58 140 54 C144 51 140 44 134 40 Z" fill="#7be0ff" stroke="#2b2238" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="speech-bubble">*Sad web noises* Come on, Mithunkumar, press YES! 😢</div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-cute" id="tryAgainBtn">TRY AGAIN 🔄</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: CHOOSE YOUR SPIDEY -->
+    <section id="scene-choose" class="scene">
+      <div class="paper-card">
+        <span class="sticker-tag">🕷️ Pick Your Companion</span>
+        <h2 class="scene-title"><span class="accent">CHOOSE YOUR SPIDEY</span></h2>
+        <p class="hand-sub">Each one has something special!</p>
+
+        <div class="spidey-grid">
+          <!-- 1. Friendly Spidey holding a heart -->
+          <button type="button" class="spidey-choice" data-choice="heart">
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+              <rect x="52" y="84" width="46" height="44" rx="18" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+              <rect x="61" y="94" width="28" height="24" rx="6" fill="#2296f3"/>
+              <circle cx="75" cy="52" r="34" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+              <path d="M51 48 Q62 36 72 52 Q59 60 51 48 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+              <path d="M99 48 Q88 36 78 52 Q91 60 99 48 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+              <!-- Heart held in front -->
+              <path d="M75 126 C55 112 46 98 56 88 C64 81 73 88 75 94 C77 88 86 81 94 88 C104 98 95 112 75 126 Z" fill="#ff5c77" stroke="#2b2238" stroke-width="2.5"/>
+            </svg>
+            <span class="choice-badge">❤️ HEART SPIDEY</span>
+            <span class="choice-name">Friendly Spidey</span>
+          </button>
+
+          <!-- 2. Spidey shooting a web -->
+          <button type="button" class="spidey-choice" data-choice="web">
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+              <rect x="50" y="86" width="44" height="42" rx="18" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+              <rect x="58" y="96" width="28" height="22" rx="6" fill="#2296f3"/>
+              <circle cx="72" cy="54" r="33" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+              <path d="M48 50 Q58 38 68 54 Q56 62 48 50 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+              <path d="M96 50 Q86 38 76 54 Q88 62 96 50 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+              <!-- Shooting web strand -->
+              <path d="M92 98 Q114 78 138 42" stroke="#5ec8ff" stroke-width="4" stroke-dasharray="6 4" fill="none" stroke-linecap="round"/>
+              <circle cx="138" cy="40" r="8" fill="#fff" stroke="#2296f3" stroke-width="2.5"/>
+            </svg>
+            <span class="choice-badge">🕸️ THWIP SPIDEY</span>
+            <span class="choice-name">Web-Slinger Spidey</span>
+          </button>
+
+          <!-- 3. Spidey holding a birthday gift -->
+          <button type="button" class="spidey-choice" data-choice="gift">
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+              <!-- Party hat -->
+              <polygon points="75,4 58,32 92,32" fill="#ffd166" stroke="#2b2238" stroke-width="2.5"/>
+              <circle cx="75" cy="6" r="5" fill="#ff5c77"/>
+              <rect x="52" y="88" width="46" height="42" rx="18" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+              <circle cx="75" cy="58" r="32" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+              <path d="M52 54 Q62 42 72 58 Q60 66 52 54 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+              <path d="M98 54 Q88 42 78 58 Q90 66 98 54 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+              <!-- Mini birthday gift -->
+              <rect x="55" y="96" width="40" height="32" rx="7" fill="#5ec8ff" stroke="#2b2238" stroke-width="2.5"/>
+              <rect x="71" y="96" width="8" height="32" fill="#ffd166"/>
+              <rect x="55" y="108" width="40" height="8" fill="#ffd166"/>
+            </svg>
+            <span class="choice-badge">🎁 PARTY SPIDEY</span>
+            <span class="choice-name">Birthday Spidey</span>
+          </button>
+        </div>
+
+        <div class="choice-result hidden" id="choiceResultBox">
+          <p id="choiceResultMsg"></p>
+          <button type="button" class="btn-cute" id="goToRevealBtn">UNWRAP BIRTHDAY REVEAL 🎂 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: BIRTHDAY REVEAL -->
+    <section id="scene-reveal" class="scene">
+      <div class="paper-card blue-trim">
+        <div class="balloon-row" aria-hidden="true">
+          <svg class="balloon" viewBox="0 0 46 64"><ellipse cx="23" cy="24" rx="18" ry="22" fill="#ff5c77"/><path d="M23 46 Q20 56 24 64" stroke="#999" fill="none"/></svg>
+          <svg class="balloon" viewBox="0 0 46 64"><ellipse cx="23" cy="24" rx="18" ry="22" fill="#5ec8ff"/><path d="M23 46 Q26 56 22 64" stroke="#999" fill="none"/></svg>
+          <svg class="balloon" viewBox="0 0 46 64"><ellipse cx="23" cy="24" rx="18" ry="22" fill="#ffd166"/><path d="M23 46 Q20 56 24 64" stroke="#999" fill="none"/></svg>
+          <svg class="balloon" viewBox="0 0 46 64"><ellipse cx="23" cy="24" rx="18" ry="22" fill="#b388ff"/><path d="M23 46 Q26 56 22 64" stroke="#999" fill="none"/></svg>
+          <svg class="balloon" viewBox="0 0 46 64"><ellipse cx="23" cy="24" rx="18" ry="22" fill="#e62429"/><path d="M23 46 Q20 56 24 64" stroke="#999" fill="none"/></svg>
+        </div>
+
+        <span class="sticker-tag">🎉 Make A Birthday Wish</span>
+        <h2 class="scene-title"><span class="accent">{{ birthday.reveal.heading }}</span></h2>
+        <p class="hand-sub">{{ birthday.reveal.subtitle }}</p>
+
+        <div class="reveal-stage">
+          <!-- Spidey cheering beside cake -->
+          <svg class="spidey-svg spidey-bounce" style="width:140px" viewBox="0 0 150 150" role="img" aria-label="Birthday Spider-Man cheering with cake">
+            <polygon points="75,4 58,32 92,32" fill="#5ec8ff" stroke="#2b2238" stroke-width="2.5"/>
+            <circle cx="75" cy="6" r="5" fill="#ffd166"/>
+            <rect x="52" y="88" width="46" height="44" rx="18" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <rect x="61" y="98" width="28" height="24" rx="6" fill="#2296f3"/>
+            <circle cx="75" cy="58" r="32" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <path d="M52 54 Q62 42 72 58 Q60 66 52 54 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+            <path d="M98 54 Q88 42 78 58 Q90 66 98 54 Z" fill="#fff" stroke="#2b2238" stroke-width="2.5"/>
+          </svg>
+
+          <!-- Animated Cake with Candles -->
+          <div class="cake-box">
+            <div class="candle-row">
+              <div class="candle"></div>
+              <div class="candle"></div>
+              <div class="candle"></div>
+            </div>
+            <div class="tier top">
+              <div class="icing"></div>
+              <i class="drip" style="left:20px"></i>
+              <i class="drip" style="left:65px;height:16px"></i>
+              <i class="drip" style="right:20px"></i>
+            </div>
+            <div class="tier bottom">
+              <div class="icing"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-cute" id="blowBtn">BLOW THE CANDLES 🕯️</button>
+          <button type="button" class="btn-cute blue" id="micBtn">🎤 USE MICROPHONE</button>
+        </div>
+        <p class="hint-text" id="candleHint">Tap BLOW THE CANDLES or allow microphone access and blow gently!</p>
+
+        <div id="afterBlowBox" class="hidden" style="margin-top:16px">
+          <div class="speech-bubble">WISH GRANTED! ✨🎂</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-cute soft" id="goToCardBtn">OPEN PERSONALIZED CARD 💌 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: PERSONALIZED BIRTHDAY CARD -->
+    <section id="scene-card" class="scene">
+      <div class="paper-card">
+        <span class="sticker-tag">💌 Scrapbook Birthday Card</span>
+        <h2 class="scene-title"><span class="accent">{{ birthday.card.title }}</span></h2>
+
+        <div class="scrap-card-spread">
+          {% if photos %}
+          <div class="taped-photo">
+            <img
+              src="{{ photos[0].thumb_url }}"
+              onerror="this.src='{{ photos[0].url }}'"
+              alt="Mithunkumar birthday card photo"
+              decoding="async"
+            >
+            <div class="taped-caption">Birthday Star ⭐ Mithunkumar ❤️</div>
+          </div>
+          {% endif %}
+
+          <div class="letter-box">
+            <h3>{{ birthday.card.greeting }}</h3>
+            <p>{{ birthday.card.body }}</p>
+            <p style="color:var(--spidey-blue);font-weight:800">{{ birthday.card.signoff }}</p>
+
+            <div class="roast-sticky">
+              <p id="roastStickyText">ROAST #01: Your age is increasing faster than Spider-Man's web speed!</p>
+              <button type="button" class="btn-cute blue" style="padding:8px 16px;font-size:.82rem" id="nextRoastStickyBtn">NEXT ROAST 😂</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:24px">
+          <button type="button" class="btn-cute" id="goToScrapbookBtn">OPEN 8-PHOTO FRIENDSHIP SCRAPBOOK 📸 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: FRIENDSHIP SCRAPBOOK (ALL 8 PHOTOS + NED TRIBUTE) -->
+    <section id="scene-scrapbook" class="scene">
+      <div class="paper-card blue-trim">
+        <span class="sticker-tag">📸 Our Friendship Scrapbook // 8 Real Memories</span>
+        <h2 class="scene-title">OUR <span class="accent">MEMORY WALL</span> 🕸️💕</h2>
+
+        <div class="ned-banner">
+          <h3>{{ birthday.scrapbook_ned.title }}</h3>
+          <p>{{ birthday.scrapbook_ned.line1 }}</p>
+          <p style="color:var(--spidey-blue)">{{ birthday.scrapbook_ned.line2 }}</p>
+        </div>
+
+        <p class="hand-sub">Tap any Polaroid to open the full-screen viewer with zoom &amp; next/previous controls!</p>
+
+        <div class="scrapbook-grid" id="scrapbookGrid">
+          {% for photo in photos %}
+          <figure class="polaroid" style="--rot: {{ ['-2.2deg', '1.8deg', '-1.4deg', '2.1deg', '-1.9deg', '1.6deg', '-2deg', '1.5deg'][photo.index % 8] }}">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <button type="button" class="polaroid-btn" data-photo-index="{{ photo.index }}" data-full-url="{{ photo.url }}" aria-label="View Memory {{ photo.number }}">
+              <div class="polaroid-media">
+                <img
+                  src="{{ photo.thumb_url }}"
+                  onerror="this.src='{{ photo.url }}'"
+                  alt="{{ photo.alt }}"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="polaroid-sticker" aria-hidden="true">{{ photo.sticker }}</span>
+              </div>
+              <figcaption>{{ photo.caption }}</figcaption>
+            </button>
+          </figure>
+          {% endfor %}
+        </div>
+
+        <div class="btn-row" style="margin-top:24px">
+          <button type="button" class="btn-cute" id="goToFinalBtn">SEE FINAL SURPRISE 🕸️🎆 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: FINAL SURPRISE -->
+    <section id="scene-final" class="scene">
+      <div class="paper-card final-card">
+        <span class="sticker-tag">🎆 Grand Finale</span>
+
+        <div class="swing-sky">
+          <svg class="swing-web-arc" viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M120 0 Q450 110 780 0" stroke="rgba(255,255,255,0.85)" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+            <circle cx="90" cy="40" r="10" fill="rgba(255,255,255,0.65)"/>
+            <circle cx="810" cy="46" r="12" fill="rgba(255,255,255,0.65)"/>
+          </svg>
+          <!-- Original Swinging Chibi Spidey -->
+          <svg class="swing-spidey" viewBox="0 0 130 130" role="img" aria-label="Spider-Man swinging across the screen">
+            <line x1="65" y1="0" x2="65" y2="56" stroke="#ffffff" stroke-width="3"/>
+            <rect x="44" y="64" width="42" height="36" rx="16" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <rect x="52" y="72" width="26" height="20" rx="6" fill="#2296f3"/>
+            <circle cx="65" cy="44" r="28" fill="#e62429" stroke="#2b2238" stroke-width="3"/>
+            <path d="M46 40 Q55 30 63 44 Q53 50 46 40 Z" fill="#fff" stroke="#2b2238" stroke-width="2.2"/>
+            <path d="M84 40 Q75 30 67 44 Q77 50 84 40 Z" fill="#fff" stroke="#2b2238" stroke-width="2.2"/>
+          </svg>
+        </div>
+
+        <h2 class="final-quote">{{ birthday.final.line1 }}</h2>
+        <div class="final-sub">{{ birthday.final.line2 }}</div>
+        <p class="hand-sub">Thank you for being the best friend across every universe, Mithunkumar! ❤️🕷️🎂</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-cute" id="moreFireworksBtn">LAUNCH FIREWORKS 🎆</button>
+          <button type="button" class="btn-cute blue" id="replayAllBtn">REPLAY SURPRISE 🔄</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-screen Polaroid Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <div class="lb-dialog">
+      <div class="lb-top">
+        <span class="sticker-tag" style="margin:0" id="lbCounter">1 / 8</span>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn-cute soft" style="padding:7px 14px;font-size:.82rem" id="lbZoomBtn">🔍 Zoom In</button>
+          <button type="button" class="btn-cute" style="padding:7px 14px;font-size:.82rem" id="lbCloseBtn">✕ Close</button>
+        </div>
+      </div>
+      <div class="lb-stage">
+        <button type="button" class="lb-nav lb-prev" id="lbPrevBtn" aria-label="Previous photo">‹</button>
+        <img class="lb-img" id="lbImg" alt="">
+        <button type="button" class="lb-nav lb-next" id="lbNextBtn" aria-label="Next photo">›</button>
+      </div>
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</body>
+</html>
